@@ -5,15 +5,14 @@ import logging
 from datetime import datetime
 import gspread
 from google.oauth2.service_account import Credentials
+import os, json
 
 logging.getLogger('yfinance').setLevel(logging.CRITICAL)
 warnings.filterwarnings('ignore')
 
-# Google Sheets setup
+# Google Sheets setup using your secrets
 def get_gsheet_client():
-    # Service account JSON is stored in GitHub Secrets as a single string
-    import json, os
-    creds_json = os.environ.get("GCP_CREDENTIALS")  # secret name in GitHub
+    creds_json = os.environ.get("GOOGLE_CREDENTIALS", "")
     creds_dict = json.loads(creds_json)
     scopes = ["https://www.googleapis.com/auth/spreadsheets"]
     creds = Credentials.from_service_account_info(creds_dict, scopes=scopes)
@@ -68,7 +67,7 @@ def advanced_stock_scanner(ticker_list):
     return df_positive
 
 if __name__ == "__main__":
-    my_stocks = ["RELIANCE.NS", "HDFCBANK.NS", "INFY.NS"]  # shorten for demo
+    my_stocks = ["RELIANCE.NS", "HDFCBANK.NS", "INFY.NS"]  # demo list
     positive_breakout_data = advanced_stock_scanner(my_stocks)
 
     if positive_breakout_data.empty:
@@ -80,11 +79,16 @@ if __name__ == "__main__":
 
         # Upload to Google Sheet
         client = get_gsheet_client()
-        sheet_id = os.environ.get("SHEET_ID")  # secret in GitHub
+        sheet_id = os.environ.get("MY_SHEET", "")
         sheet = client.open_by_key(sheet_id)
 
-        # Write to 'swing' tab
-        worksheet = sheet.worksheet("swing")
+        # Each repo can write to its own tab
+        tab_name = os.environ.get("TAB_NAME", "default")
+        try:
+            worksheet = sheet.worksheet(tab_name)
+        except gspread.exceptions.WorksheetNotFound:
+            worksheet = sheet.add_worksheet(title=tab_name, rows=300, cols=30)
+
         worksheet.clear()
         worksheet.update([positive_breakout_data.columns.values.tolist()] + positive_breakout_data.values.tolist())
-        print("Google Sheet updated successfully!")
+        print(f"Google Sheet tab '{tab_name}' updated successfully!")
