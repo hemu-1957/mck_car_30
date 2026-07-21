@@ -7,10 +7,11 @@ import gspread
 from google.oauth2.service_account import Credentials
 import os, json
 
+from my_stocks import my_stocks   # <-- import your stock list
+
 logging.getLogger('yfinance').setLevel(logging.CRITICAL)
 warnings.filterwarnings('ignore')
 
-# Google Sheets setup using your secrets
 def get_gsheet_client():
     creds_json = os.environ.get("GOOGLE_CREDENTIALS", "")
     creds_dict = json.loads(creds_json)
@@ -67,7 +68,6 @@ def advanced_stock_scanner(ticker_list):
     return df_positive
 
 if __name__ == "__main__":
-    my_stocks = ["RELIANCE.NS", "HDFCBANK.NS", "INFY.NS"]  # demo list
     positive_breakout_data = advanced_stock_scanner(my_stocks)
 
     if positive_breakout_data.empty:
@@ -82,8 +82,10 @@ if __name__ == "__main__":
         sheet_id = os.environ.get("MY_SHEET", "")
         sheet = client.open_by_key(sheet_id)
 
-        # Each repo can write to its own tab
-        tab_name = os.environ.get("TAB_NAME", "default")
+        # Dynamic tab name: sw + date
+        today_date = datetime.now().strftime("%d-%m-%Y")
+        tab_name = f"sw_{today_date}"
+
         try:
             worksheet = sheet.worksheet(tab_name)
         except gspread.exceptions.WorksheetNotFound:
