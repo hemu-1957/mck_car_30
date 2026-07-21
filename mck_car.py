@@ -7,7 +7,7 @@ import gspread
 from google.oauth2.service_account import Credentials
 import os, json
 
-from my_stocks import my_stocks   # <-- import your stock list
+from my_stocks import my_stocks   # import your stock list from my_stocks.py
 
 logging.getLogger('yfinance').setLevel(logging.CRITICAL)
 warnings.filterwarnings('ignore')
