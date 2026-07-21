@@ -94,23 +94,30 @@ if __name__ == "__main__":
         worksheet.clear()
         worksheet.update([positive_breakout_data.columns.values.tolist()] + positive_breakout_data.values.tolist())
         # Apply formatting after updating data
-        header_range = f"A1:H1"
-        worksheet.format(header_range, {
+        # Format header row
+        worksheet.format("A1:H1", {
             "textFormat": {"bold": True, "foregroundColor": {"red": 1, "green": 1, "blue": 1}},
             "backgroundColor": {"red": 0.0, "green": 0.3, "blue": 0.6}
         })
-
-        # Format Action column (H)
-        action_range = f"H2:H{worksheet.row_count}"
-        worksheet.format(action_range, {
+        
+        # Highlight Stock column (B)
+        worksheet.format("B2:B100", {
             "textFormat": {"bold": True},
-            "backgroundColor": {"red": 0.8, "green": 1.0, "blue": 0.8}
+            "backgroundColor": {"red": 1.0, "green": 1.0, "blue": 0.6}
         })
-
-        # Format CAR Status column (G)
-        car_range = f"G2:G{worksheet.row_count}"
-        worksheet.format(car_range, {
-            "textFormat": {"bold": True}
+        
+        # CMP column (C) green text
+        worksheet.format("C2:C100", {
+            "textFormat": {"foregroundColor": {"red": 0.0, "green": 0.6, "blue": 0.0}}
         })
-
-        print(f"Google Sheet tab '{tab_name}' updated successfully!")
+        
+        # 200 DMA Dist % column (F) orange text
+        worksheet.format("F2:F100", {
+            "textFormat": {"foregroundColor": {"red": 0.9, "green": 0.5, "blue": 0.0}}
+        })
+        
+        # Action column (H) bright green background
+        worksheet.format("H2:H100", {
+            "textFormat": {"bold": True},
+            "backgroundColor": {"red": 0.6, "green": 1.0, "blue": 0.6}
+        })
