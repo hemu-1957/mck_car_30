@@ -2,7 +2,7 @@ name: Daily Breakout Scanner
 
 on:
   schedule:
-    - cron: "30 10 * * 1-5"   # runs at 10:30 UTC (4 PM IST, Mon-Fri)
+    - cron: "30 10 * * 1-5"   # 10:30 UTC (4 PM IST, Mon-Fri)
   workflow_dispatch:
 
 jobs:
@@ -23,7 +23,8 @@ jobs:
 
       - name: Run breakout scanner
         env:
-          GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
-          SHEET_ID: ${{ secrets.SHEET_ID }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          MY_SHEET: ${{ secrets.MY_SHEET }}
+          TAB_NAME: projectA   # change per repo/project
         run: |
-          python breakout_scanner.py
+          python mck_car.py
