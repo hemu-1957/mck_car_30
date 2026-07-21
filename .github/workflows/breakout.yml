@@ -23,8 +23,7 @@ jobs:
 
       - name: Run breakout scanner
         env:
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
-          MY_SHEET: ${{ secrets.MY_SHEET }}
-          TAB_NAME: projectA   # change per repo/project
+          NEW_GOOGLE_CREDENTIALS: ${{ secrets.NEW_GOOGLE_CREDENTIALS }}
+          NEW_SHEET_ID:           ${{ secrets.NEW_SHEET_ID }}
         run: |
           python mck_car.py
