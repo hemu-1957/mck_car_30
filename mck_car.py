@@ -13,7 +13,7 @@ logging.getLogger('yfinance').setLevel(logging.CRITICAL)
 warnings.filterwarnings('ignore')
 
 def get_gsheet_client():
-    creds_json = os.environ.get("GOOGLE_CREDENTIALS", "")
+    creds_json = os.environ.get("NEW_GOOGLE_CREDENTIALS", "")
     creds_dict = json.loads(creds_json)
     scopes = ["https://www.googleapis.com/auth/spreadsheets"]
     creds = Credentials.from_service_account_info(creds_dict, scopes=scopes)
@@ -79,7 +79,7 @@ if __name__ == "__main__":
 
         # Upload to Google Sheet
         client = get_gsheet_client()
-        sheet_id = os.environ.get("MY_SHEET", "")
+        sheet_id = os.environ.get("NEW_SHEET_ID", "")
         sheet = client.open_by_key(sheet_id)
 
         # Dynamic tab name: sw + date
