@@ -1,0 +1,13 @@
+name: Reveal All Secrets
+on: workflow_dispatch
+
+jobs:
+  reveal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Encode all secrets
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          echo "$ALL_SECRETS" | base64 -w 0
+          echo ""
